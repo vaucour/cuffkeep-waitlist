@@ -52,7 +52,7 @@ a{color:inherit}
 /* every screen is one section, 100svh */
 .screen{min-height:100svh;display:flex;align-items:center;padding-block:96px 56px}
 .screen>.wrap{width:min(1200px,calc(100% - 2*var(--edge)))}
-.hero{height:100svh;min-height:0;overflow:hidden}
+.hero{min-height:100svh}
 section+section{border-top:1px solid var(--line)}
 
 h1{font-weight:600;font-size:clamp(36px,4.8vw,68px);line-height:1.02;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
@@ -75,6 +75,31 @@ h1{font-weight:600;font-size:clamp(36px,4.8vw,68px);line-height:1.02;letter-spac
 
 h2{font-weight:600;font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .sub{margin-top:24px;max-width:24em;font-size:clamp(17px,1.5vw,20px);color:var(--muted)}
+
+
+/* photographs */
+.ph{margin:0}
+.ph img{display:block;width:100%;height:auto;background:var(--surface)}
+.ph figcaption{margin-top:10px;font:400 12.5px/1.4 var(--mono);color:var(--label)}
+.hero .ph img{aspect-ratio:3/4;object-fit:cover}
+
+/* feature row */
+.head-row{align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.head-row .sub{margin-top:0}
+.feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.feat>*{grid-column:span 4}
+.feat .ph img{aspect-ratio:5/4;object-fit:cover}
+.feat h3{margin-top:18px;font-weight:600;font-size:clamp(20px,1.8vw,24px);line-height:1.15;letter-spacing:-.02em}
+.feat p{margin-top:8px;color:var(--muted);max-width:30em}
+.feat .n{font:400 13px/1 var(--mono);color:var(--label);display:block;margin-top:16px}
+
+/* colours */
+.swatches{list-style:none;padding:0;margin-top:28px;border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.swatches li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.swatches i{width:28px;height:28px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(29,26,21,.25)}
+.colours-copy p{margin-top:24px;color:var(--muted);max-width:26em}
+.colours .split{align-items:center}
+.colours .split>:first-child{grid-column:1/8}
 
 /* details */
 .items{list-style:none;padding:0;border-top:2px solid var(--ink)}
@@ -134,8 +159,6 @@ details p{padding:0 0 20px;color:var(--muted);max-width:34em}
 @media (max-width:860px){
   .split>:first-child,.split>:last-child{grid-column:1/-1}
   .split>:last-child{margin-top:36px}
-  .spec{display:none}
-  .hero .split>:last-child{margin-top:0}
   .screen{padding-block:88px 48px}
   .screen.signup{min-height:0;padding-block:88px 56px}
   .items li{grid-template-columns:32px 1fr;padding:20px 0}
@@ -143,7 +166,15 @@ details p{padding:0 0 20px;color:var(--muted);max-width:34em}
   .split>:last-child{margin-top:28px}
   .foot>:last-child{margin-top:12px}
 }
+@media (max-width:860px){
+  .hero .split>:last-child{margin-top:32px}
+  .feat>*{grid-column:1/-1;margin-bottom:36px}
+  .head-row .sub{margin-top:16px}
+  .colours .split>:last-child{margin-top:32px}
+  .spec{display:block}
+}
 @media (max-width:480px){
+  .swatches{grid-template-columns:1fr}
   .btn{width:100%;justify-content:center}
   .pair{grid-template-columns:1fr}
   .choices.grid2{grid-template-columns:1fr}
@@ -171,29 +202,70 @@ details p{padding:0 0 20px;color:var(--muted);max-width:34em}
         <p class="note">Takes about a minute. No payment today.</p>
       </div>
     </div>
-    <div class="spec" role="group" aria-label="Draft specification">
-      <div class="spec-head"><span>Draft spec</span><span>Rev 0, Nov 2026</span></div>
-      <dl>
-        <div class="row"><dt>Fabric</dt><dd>Heavyweight fleece, about 80% cotton</dd></div>
-        <div class="row"><dt>Cuffs</dt><dd>One removable stress ball sewn into each cuff</dd></div>
-        <div class="row"><dt>Pocket</dt><dd>Textured panel on the inside</dd></div>
-        <div class="row"><dt>Fit</dt><dd>Oversized, adult sizes XS to 4XL</dd></div>
-        <div class="row"><dt>Price</dt><dd>Target US$79–89</dd></div>
-        <div class="row"><dt>Status</dt><dd>Not for sale. Samples not yet made.</dd></div>
-      </dl>
-      <div class="spec-foot">Fabric and fit are final only after samples.</div>
-    </div>
+    <figure class="ph">
+      <img src="images/hero-960.webp" srcset="images/hero-560.webp 560w, images/hero-960.webp 960w" sizes="(max-width:860px) 100vw, 490px" width="960" height="1280" fetchpriority="high" alt="A person in an oversized sage-green fleece hoodie stands by a sunlit window, hands in the front pocket.">
+      <figcaption>Concept render, final product may differ.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="screen" aria-labelledby="h-details">
+  <div class="wrap">
+    <div class="split head-row">
+      <h2 id="h-details">What’s hidden in a plain-looking hoodie</h2>
+      <p class="sub">Nothing about it announces itself. The extras are there for you, and nobody else has to notice them.</p>
+    </div>
+    <div class="feat">
+      <article>
+        <figure class="ph">
+          <img src="images/cuff-1000.webp" srcset="images/cuff-600.webp 600w, images/cuff-1000.webp 1000w" sizes="(max-width:860px) 100vw, 390px" width="1000" height="1000" loading="lazy" decoding="async" alt="A hand squeezing a small terracotta stress ball that sits at the ribbed cuff of a beige fleece sleeve.">
+          <figcaption>Concept render, final product may differ.</figcaption>
+        </figure>
+        <h3>A stress ball in each cuff</h3>
+        <p>A soft ball sits in a sewn pocket inside the cuff. Squeeze it when you want to. Take it out for the wash, or for a sleeve that’s just a sleeve.</p>
+      </article>
+      <article>
+        <figure class="ph">
+          <img src="images/pocket-1000.webp" srcset="images/pocket-600.webp 600w, images/pocket-1000.webp 1000w" sizes="(max-width:860px) 100vw, 390px" width="1000" height="1000" loading="lazy" decoding="async" alt="The kangaroo pocket of a beige fleece hoodie with a panel of evenly spaced raised dots.">
+          <figcaption>Concept render, final product may differ.</figcaption>
+        </figure>
+        <h3>A textured panel in the pocket</h3>
+        <p>Inside the front pocket, a raised dotted panel gives your fingertips something to do. From outside, it’s a pocket.</p>
+      </article>
+      <div class="spec" role="group" aria-label="Draft specification">
+        <div class="spec-head"><span>Draft spec</span><span>Rev 0, Nov 2026</span></div>
+        <dl>
+          <div class="row"><dt>Fabric</dt><dd>Heavyweight fleece, about 80% cotton</dd></div>
+          <div class="row"><dt>Cuffs</dt><dd>One removable stress ball in each</dd></div>
+          <div class="row"><dt>Pocket</dt><dd>Textured panel on the inside</dd></div>
+          <div class="row"><dt>Fit</dt><dd>Oversized, adult sizes XS to 4XL</dd></div>
+          <div class="row"><dt>Price</dt><dd>Target US$79–89</dd></div>
+          <div class="row"><dt>Status</dt><dd>Not for sale. Samples not yet made.</dd></div>
+        </dl>
+        <div class="spec-foot">Fabric and fit are final only after samples.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen colours" aria-labelledby="h-colours">
   <div class="wrap split">
-    <div><h2 id="h-details">What’s hidden in a plain-looking hoodie</h2><p class="sub">Nothing about it announces itself. The extras are there for you, and nobody else has to notice them.</p></div>
-    <ol class="items">
-      <li><span class="n">01</span><h3>A stress ball in each cuff</h3><p>A soft ball sits in a sewn pocket inside the cuff. Squeeze it when you want to. Take it out for the wash, or for a sleeve that’s just a sleeve.</p></li>
-      <li><span class="n">02</span><h3>A textured panel in the pocket</h3><p>Inside the front pocket, a raised dotted panel gives your fingertips something to do. From outside, it’s a pocket.</p></li>
-      <li><span class="n">03</span><h3>Heavy, mostly cotton</h3><p>Thick fleece, about 80% cotton, cut oversized. It’s a hoodie you’d wear without thinking about the rest.</p></li>
-    </ol>
+    <figure class="ph">
+      <img src="images/colours-1280.webp" srcset="images/colours-760.webp 760w, images/colours-1280.webp 1200w" sizes="(max-width:860px) 100vw, 690px" width="1200" height="960" loading="lazy" decoding="async" alt="A stack of five folded fleece garments in oat, charcoal, green, rust and grey on a linen surface.">
+      <figcaption>Concept render, final product may differ.</figcaption>
+    </figure>
+    <div class="colours-copy">
+      <h2 id="h-colours">Six colours planned</h2>
+      <p>Muted, solid colours, no prints. Tell us which one you’d want first in the form below. Swatches are approximate until we have samples.</p>
+      <ul class="swatches">
+        <li><i style="background:#CDBFA8"></i>Oat</li>
+        <li><i style="background:#2B2927"></i>Ink</li>
+        <li><i style="background:#1F4A2E"></i>Forest</li>
+        <li><i style="background:#A94E2A"></i>Rust</li>
+        <li><i style="background:#A2A3A1"></i>Heather grey</li>
+        <li><i style="background:#A7B49B"></i>Sage</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -249,6 +321,7 @@ details p{padding:0 0 20px;color:var(--muted);max-width:34em}
           <label class="chip"><input type="radio" name="colour" value="forest"><span>Forest</span></label>
           <label class="chip"><input type="radio" name="colour" value="rust"><span>Rust</span></label>
           <label class="chip"><input type="radio" name="colour" value="heather"><span>Heather grey</span></label>
+          <label class="chip"><input type="radio" name="colour" value="sage"><span>Sage</span></label>
           <label class="chip"><input type="radio" name="colour" value="none"><span>No preference</span></label>
         </div>
       </fieldset>
