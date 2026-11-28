@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuffkeep: a heavyweight hoodie for adults, with a stress ball in each cuff</title>
+<meta name="description" content="Cuffkeep is a waitlist for an adult heavyweight hoodie with a removable stress ball in each cuff. Launching early 2027. Nothing to pay today.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2EDE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23B2431F'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='700' fill='%23F2EDE3'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url("fonts/hanken-grotesk.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-500.woff2") format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  /* one warm neutral ramp, one accent */
+  --bg:#F2EDE3;
+  --surface:#E9E2D4;
+  --line:#CDC4B1;
+  --label:#5F5749;
+  --muted:#403A30;
+  --ink:#1D1A15;
+  --accent:#B2431F;
+  --accent-ink:#FBF7F0;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --edge:clamp(20px,5vw,120px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,dt,ul,ol,figure{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1200px,calc(100% - 2*var(--edge)));margin-inline:auto}
+
+/* one 12-column split, right column always starts on column 8 */
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.split>:first-child{grid-column:1/8}
+.split>:last-child{grid-column:8/13}
+.hero .split>div:first-child{max-width:none}
+
+/* header sits over the hero */
+.nav{position:absolute;inset:0 0 auto 0;z-index:2}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:24px}
+.mark{font-weight:600;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.nav a.go{font-size:15px;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px}
+.nav a.go:hover{color:var(--accent)}
+
+/* every screen is one section, 100svh */
+.screen{min-height:100svh;display:flex;align-items:center;padding-block:96px 56px}
+.screen>.wrap{width:min(1200px,calc(100% - 2*var(--edge)))}
+.hero{height:100svh;min-height:0;overflow:hidden}
+section+section{border-top:1px solid var(--line)}
+
+h1{font-weight:600;font-size:clamp(36px,4.8vw,68px);line-height:1.02;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.lede{margin-top:28px;max-width:32em;font-size:clamp(17px,1.5vw,20px);color:var(--muted)}
+.lede b{color:var(--ink);font-weight:600}
+.actions{margin-top:36px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:2px;font:600 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s}
+.btn:hover{background:#963717}
+.btn[disabled]{background:var(--ink);cursor:default}
+.note{margin-top:14px;font-size:15px;color:var(--label)}
+
+/* spec sheet */
+.spec{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.spec-head{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font:400 13px/1.3 var(--mono);color:var(--label);border-bottom:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:80px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row dt{font:400 13px/1.7 var(--mono);color:var(--label)}
+.row dd{font-size:16px;line-height:1.45}
+.spec-foot{padding:12px 0;font:400 13px/1.5 var(--mono);color:var(--label);border-top:1px solid var(--ink)}
+
+h2{font-weight:600;font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.sub{margin-top:24px;max-width:24em;font-size:clamp(17px,1.5vw,20px);color:var(--muted)}
+
+/* details */
+.items{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.items li{display:grid;grid-template-columns:40px 1fr;gap:6px 12px;padding:26px 0;border-bottom:1px solid var(--line)}
+.items .n{font:400 13px/2 var(--mono);color:var(--label)}
+.items h3{font-weight:600;font-size:clamp(21px,1.9vw,25px);line-height:1.15;letter-spacing:-.02em}
+.items p{grid-column:2;margin-top:6px;color:var(--muted)}
+
+/* form */
+.signup{background:var(--surface)}
+.screen.signup{padding-block:72px 48px}
+.signup-copy p{margin-top:24px;color:var(--muted);max-width:26em}
+.signup-copy p+p{margin-top:14px;font-size:15.5px}
+form{display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lbl{display:block;padding:0;font-weight:600;font-size:16px;margin-bottom:8px}
+.opt{font-weight:400;color:var(--label)}
+input[type=email],input[type=text]{width:100%;min-height:50px;padding:0 14px;font:400 17px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:2px}
+input::placeholder{color:#7d7566}
+.pair{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.choices label{position:relative;cursor:pointer}
+.choices input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choices span{display:block;font-size:16px}
+.chip span{min-width:46px;min-height:42px;padding:10px 13px;text-align:center;border:1px solid var(--ink);border-radius:2px;background:var(--bg);line-height:1.2}
+.chip input:checked+span{background:var(--ink);color:var(--bg)}
+.chip input:focus-visible+span,.line input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.line{border-bottom:1px solid var(--line)}
+.grid2 .line:nth-child(-n+2){border-top:1px solid var(--line)}
+.line span{padding:11px 0 11px 30px;position:relative;line-height:1.3}
+.line span::before{content:"";position:absolute;left:0;top:50%;width:16px;height:16px;margin-top:-8px;border:1px solid var(--ink);border-radius:50%;background:var(--bg)}
+.line input:checked+span::before{background:radial-gradient(circle,var(--ink) 0 4px,var(--bg) 5px)}
+.age{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;cursor:pointer;line-height:1.4}
+.age input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{min-height:1.4em;margin-top:-8px;font-size:15.5px}
+.status.err{color:var(--accent)}
+.status.ok{color:var(--ink);font-weight:600}
+
+/* faq + footer share the last screen */
+.closing{min-height:100svh;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.closing>.wrap{flex:1;display:flex;flex-direction:column;padding-top:88px}
+.faq{flex:1;display:flex;align-items:center;padding-bottom:32px}
+.faq .split{width:100%}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:18px 0;font-weight:600;font-size:18px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 22px/1 var(--mono);color:var(--label)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 20px;color:var(--muted);max-width:34em}
+.foot{border-top:2px solid var(--ink);padding-block:24px 32px}
+.foot p{font-size:14px;color:var(--label)}
+.foot .mark{font-size:18px;color:var(--ink)}
+
+@media (max-width:860px){
+  .split>:first-child,.split>:last-child{grid-column:1/-1}
+  .split>:last-child{margin-top:36px}
+  .spec{display:none}
+  .hero .split>:last-child{margin-top:0}
+  .screen{padding-block:88px 48px}
+  .screen.signup{min-height:0;padding-block:88px 56px}
+  .items li{grid-template-columns:32px 1fr;padding:20px 0}
+  .sub{margin-top:16px}
+  .split>:last-child{margin-top:28px}
+  .foot>:last-child{margin-top:12px}
+}
+@media (max-width:480px){
+  .btn{width:100%;justify-content:center}
+  .pair{grid-template-columns:1fr}
+  .choices.grid2{grid-template-columns:1fr}
+  .grid2 .line:nth-child(2){border-top:0}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" id="top">Cuffkeep</a>
+    <a class="go" href="#waitlist">Join the waitlist</a>
+  </div>
+</header>
+
+<main>
+<section class="screen hero" aria-labelledby="h1">
+  <div class="wrap split">
+    <div>
+      <h1 id="h1">A heavyweight hoodie for adults, with a stress ball in each cuff</h1>
+      <p class="lede">Cuffkeep is a waitlist, not a store. We want to know if enough adults would wear this before we make it. <b>Launch is early 2027, at about US$79–89.</b> Joining costs nothing.</p>
+      <div class="actions">
+        <a class="btn" href="#waitlist">Join the waitlist</a>
+        <p class="note">Takes about a minute. No payment today.</p>
+      </div>
+    </div>
+    <div class="spec" role="group" aria-label="Draft specification">
+      <div class="spec-head"><span>Draft spec</span><span>Rev 0, Nov 2026</span></div>
+      <dl>
+        <div class="row"><dt>Fabric</dt><dd>Heavyweight fleece, about 80% cotton</dd></div>
+        <div class="row"><dt>Cuffs</dt><dd>One removable stress ball sewn into each cuff</dd></div>
+        <div class="row"><dt>Pocket</dt><dd>Textured panel on the inside</dd></div>
+        <div class="row"><dt>Fit</dt><dd>Oversized, adult sizes XS to 4XL</dd></div>
+        <div class="row"><dt>Price</dt><dd>Target US$79–89</dd></div>
+        <div class="row"><dt>Status</dt><dd>Not for sale. Samples not yet made.</dd></div>
+      </dl>
+      <div class="spec-foot">Fabric and fit are final only after samples.</div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" aria-labelledby="h-details">
+  <div class="wrap split">
+    <div><h2 id="h-details">What’s hidden in a plain-looking hoodie</h2><p class="sub">Nothing about it announces itself. The extras are there for you, and nobody else has to notice them.</p></div>
+    <ol class="items">
+      <li><span class="n">01</span><h3>A stress ball in each cuff</h3><p>A soft ball sits in a sewn pocket inside the cuff. Squeeze it when you want to. Take it out for the wash, or for a sleeve that’s just a sleeve.</p></li>
+      <li><span class="n">02</span><h3>A textured panel in the pocket</h3><p>Inside the front pocket, a raised dotted panel gives your fingertips something to do. From outside, it’s a pocket.</p></li>
+      <li><span class="n">03</span><h3>Heavy, mostly cotton</h3><p>Thick fleece, about 80% cotton, cut oversized. It’s a hoodie you’d wear without thinking about the rest.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="screen signup" id="waitlist" aria-labelledby="h-join">
+  <div class="wrap split">
+    <div class="signup-copy">
+      <h2 id="h-join">Join the waitlist for early 2027</h2>
+      <p>Answer a few short questions and we’ll email you if Cuffkeep gets made. Joining doesn’t reserve a hoodie, and nothing is charged.</p>
+      <p>We use your email only to tell you about Cuffkeep. We don’t sell or share it.</p>
+    </div>
+    <form id="waitlist-form" novalidate>
+      <div class="pair">
+        <div>
+          <label class="lbl" for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        </div>
+        <div>
+          <label class="lbl" for="zip">US ZIP <span class="opt">optional</span></label>
+          <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10">
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Would US$79–89 be fair for this hoodie?</legend>
+        <div class="choices grid2">
+          <label class="line"><input type="radio" name="price" value="yes" required><span>Yes, that’s fair</span></label>
+          <label class="line"><input type="radio" name="price" value="maybe"><span>Maybe, after trying it</span></label>
+          <label class="line"><input type="radio" name="price" value="too_high"><span>No, too high</span></label>
+          <label class="line"><input type="radio" name="price" value="not_for_me"><span>No, not for me</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your size <span class="opt">adult sizes only</span></legend>
+        <div class="choices">
+          <label class="chip"><input type="radio" name="size" value="XS" required><span>XS</span></label>
+          <label class="chip"><input type="radio" name="size" value="S"><span>S</span></label>
+          <label class="chip"><input type="radio" name="size" value="M"><span>M</span></label>
+          <label class="chip"><input type="radio" name="size" value="L"><span>L</span></label>
+          <label class="chip"><input type="radio" name="size" value="XL"><span>XL</span></label>
+          <label class="chip"><input type="radio" name="size" value="2XL"><span>2XL</span></label>
+          <label class="chip"><input type="radio" name="size" value="3XL"><span>3XL</span></label>
+          <label class="chip"><input type="radio" name="size" value="4XL"><span>4XL</span></label>
+          <label class="chip"><input type="radio" name="size" value="unsure"><span>Not sure</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Which colour first?</legend>
+        <div class="choices">
+          <label class="chip"><input type="radio" name="colour" value="oat" required><span>Oat</span></label>
+          <label class="chip"><input type="radio" name="colour" value="ink"><span>Ink</span></label>
+          <label class="chip"><input type="radio" name="colour" value="forest"><span>Forest</span></label>
+          <label class="chip"><input type="radio" name="colour" value="rust"><span>Rust</span></label>
+          <label class="chip"><input type="radio" name="colour" value="heather"><span>Heather grey</span></label>
+          <label class="chip"><input type="radio" name="colour" value="none"><span>No preference</span></label>
+        </div>
+      </fieldset>
+
+      <label class="age"><input type="checkbox" name="age" required><span>I’m 18 or older, and I understand this is a waitlist, not an order.</span></label>
+
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+
+      <div><button class="btn" type="submit">Join the waitlist</button></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="closing">
+  <div class="wrap">
+    <section class="faq" aria-labelledby="h-faq">
+      <div class="split">
+        <h2 id="h-faq">Questions before you join</h2>
+        <div>
+          <details open><summary>Can I buy one today?</summary><p>No. There is no stock, no checkout and no pre-order. The waitlist is how we find out whether to make it.</p></details>
+          <details><summary>Is it a medical or therapy product?</summary><p>No. It’s a hoodie with a few quiet extras. We make no claim that it treats or helps any condition, and we won’t market it that way.</p></details>
+          <details><summary>Do you make kids’ sizes?</summary><p>No. Cuffkeep is for adults only. US rules restrict drawstrings on children’s hoodies, and we aren’t making a children’s product.</p></details>
+          <details><summary>Will it arrive before Christmas?</summary><p>No. The earliest launch is early 2027. Please don’t count on it as a holiday gift this year.</p></details>
+          <details><summary>What happens to my details?</summary><p>They go into one private list that we use to tell you about Cuffkeep. We don’t sell or share them, and you can ask us to delete your entry at any time.</p></details>
+        </div>
+      </div>
+    </section>
+    <div class="foot split">
+      <a class="mark" href="#top">Cuffkeep</a>
+      <p>Cuffkeep is a working name for a product that doesn’t exist yet. Adults 18+ only. No reviews, no stock, no medical claims.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Set to the Google Apps Script web app URL (see PUBLISH.md). */
+window.CUFFKEEP_FORM_ENDPOINT = "";
+
+(function(){
+  var form=document.getElementById("waitlist-form"),status=document.getElementById("status");
+  function say(t,cls){status.textContent=t;status.className="status "+(cls||"")}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    if(form.company.value){return}               /* honeypot */
+    var btn=form.querySelector("button[type=submit]");
+    var data={
+      email:form.email.value.trim(),
+      price:form.price.value,size:form.size.value,colour:form.colour.value,
+      zip:form.zip.value.trim(),ageConfirmed:form.age.checked,
+      submittedAt:new Date().toISOString(),source:"cuffkeep-waitlist"
+    };
+    var url=window.CUFFKEEP_FORM_ENDPOINT;
+    if(!url){say("The waitlist isn’t open yet. Please check back soon.","err");return}
+    btn.disabled=true;say("Sending…");
+    fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(!j||!j.ok)throw new Error("not ok");
+        form.querySelectorAll("input,button").forEach(function(el){el.disabled=true});
+        btn.textContent="You’re on the list";
+        say("You’re on the list. We’ll email you only if Cuffkeep gets made. Nothing was charged.","ok");
+      })
+      .catch(function(){btn.disabled=false;say("That didn’t go through. Please try again in a moment.","err")});
+  });
+})();
+</script>
+</body>
+</html>
