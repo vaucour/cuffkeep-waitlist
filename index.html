@@ -88,10 +88,17 @@ h2{font-weight:600;font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spac
 .head-row .sub{margin-top:0}
 .feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
 .feat>*{grid-column:span 4}
-.feat .ph img{aspect-ratio:5/4;object-fit:cover}
+.feat .ph img{aspect-ratio:1/1;object-fit:cover}
 .feat h3{margin-top:18px;font-weight:600;font-size:clamp(20px,1.8vw,24px);line-height:1.15;letter-spacing:-.02em}
 .feat p{margin-top:8px;color:var(--muted);max-width:30em}
 .feat .n{font:400 13px/1 var(--mono);color:var(--label);display:block;margin-top:16px}
+.feat .ph+.n+h3{margin-top:10px}
+.feat-more{margin-top:clamp(40px,5vw,64px)}
+.feat-more .more{grid-column:span 8;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:36px;border-top:2px solid var(--ink);padding-top:4px;align-content:start}
+.feat-more .spec{grid-column:span 4}
+.feat-more .more .n{margin-top:18px}
+.feat-more .more h3{margin-top:10px}
+.feat p a{color:var(--ink)}
 
 /* colours */
 .swatches{list-style:none;padding:0;margin-top:28px;border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
@@ -169,6 +176,8 @@ details p{padding:0 0 20px;color:var(--muted);max-width:34em}
 @media (max-width:860px){
   .hero .split>:last-child{margin-top:32px}
   .feat>*{grid-column:1/-1;margin-bottom:36px}
+  .feat-more .more{grid-column:1/-1;grid-template-columns:1fr}
+  .feat-more .spec{grid-column:1/-1}
   .head-row .sub{margin-top:16px}
   .colours .split>:last-child{margin-top:32px}
   .spec{display:block}
@@ -218,31 +227,66 @@ details p{padding:0 0 20px;color:var(--muted);max-width:34em}
     <div class="feat">
       <article>
         <figure class="ph">
-          <img src="images/cuff-1000.webp" srcset="images/cuff-600.webp 600w, images/cuff-1000.webp 1000w" sizes="(max-width:860px) 100vw, 390px" width="1000" height="1000" loading="lazy" decoding="async" alt="A hand squeezing a small terracotta stress ball that sits at the ribbed cuff of a beige fleece sleeve.">
+          <img src="images/cuff-1000.webp" srcset="images/cuff-600.webp 600w, images/cuff-1000.webp 1000w" sizes="(max-width:860px) 100vw, 390px" width="1000" height="1000" loading="lazy" decoding="async" alt="A hand squeezing a soft, fluffy sage-green pompom ball that sits in the ribbed cuff of a sage-green fleece sleeve.">
           <figcaption>Concept render, final product may differ.</figcaption>
         </figure>
-        <h3>A stress ball in each cuff</h3>
-        <p>A soft ball sits in a sewn pocket inside the cuff. Squeeze it when you want to. Take it out for the wash, or for a sleeve that’s just a sleeve.</p>
+        <span class="n">01</span>
+        <h3>A fluffy squish ball in each cuff</h3>
+        <p>A soft plush ball, in the same colour as your hoodie, sits in a sewn pocket inside the cuff. Squeeze it when you want to. Take it out for the wash.</p>
       </article>
       <article>
         <figure class="ph">
-          <img src="images/pocket-1000.webp" srcset="images/pocket-600.webp 600w, images/pocket-1000.webp 1000w" sizes="(max-width:860px) 100vw, 390px" width="1000" height="1000" loading="lazy" decoding="async" alt="The kangaroo pocket of a beige fleece hoodie with a panel of evenly spaced raised dots.">
+          <img src="images/thumb-1000.webp" srcset="images/thumb-600.webp 600w, images/thumb-1000.webp 1000w" sizes="(max-width:860px) 100vw, 390px" width="1000" height="1000" loading="lazy" decoding="async" alt="A ribbed sage-green cuff with a small stitched thumbhole, and a hand coming out of the cuff below it.">
           <figcaption>Concept render, final product may differ.</figcaption>
         </figure>
+        <span class="n">02</span>
+        <h3>Thumbholes in the cuffs</h3>
+        <p>A neat stitched thumbhole keeps the sleeve in place and the cuff over your hand, with the ball still within reach. Planned, to be tested on samples.</p>
+      </article>
+      <article>
+        <figure class="ph">
+          <img src="images/pocket-1000.webp" srcset="images/pocket-600.webp 600w, images/pocket-1000.webp 1000w" sizes="(max-width:860px) 100vw, 390px" width="1000" height="1000" loading="lazy" decoding="async" alt="The kangaroo pocket of a sage-green fleece hoodie with a panel of evenly spaced raised dots.">
+          <figcaption>Concept render, final product may differ.</figcaption>
+        </figure>
+        <span class="n">03</span>
         <h3>A textured panel in the pocket</h3>
         <p>Inside the front pocket, a raised dotted panel gives your fingertips something to do. From outside, it’s a pocket.</p>
       </article>
+    </div>
+    <div class="feat feat-more">
+      <div class="more">
+        <article>
+          <span class="n">04</span>
+          <h3>Heavyweight fleece</h3>
+          <p>Thick, dense fleece, about 80% cotton, with a brushed finish. Weight and fibre mix are final only after samples.</p>
+        </article>
+        <article>
+          <span class="n">05</span>
+          <h3>Soft brushed inside</h3>
+          <p>The inside is planned as a softer, plusher fleece than the outside, so it feels good against the skin.</p>
+        </article>
+        <article>
+          <span class="n">06</span>
+          <h3>Looks like a normal hoodie</h3>
+          <p>An oversized, solid-colour hoodie with a clean front. No logos, no prints, nothing that says what’s inside.</p>
+        </article>
+        <article>
+          <span class="n">07</span>
+          <h3>Six colours, XS to 4XL</h3>
+          <p>Muted solids, and the ball always matches the hoodie. Adult sizes only. <a href="#h-colours">See the colours</a></p>
+        </article>
+      </div>
       <div class="spec" role="group" aria-label="Draft specification">
-        <div class="spec-head"><span>Draft spec</span><span>Rev 0, Nov 2026</span></div>
+        <div class="spec-head"><span>Draft spec</span><span>Rev 1, Nov 2026</span></div>
         <dl>
-          <div class="row"><dt>Fabric</dt><dd>Heavyweight fleece, about 80% cotton</dd></div>
-          <div class="row"><dt>Cuffs</dt><dd>One removable stress ball in each</dd></div>
-          <div class="row"><dt>Pocket</dt><dd>Textured panel on the inside</dd></div>
+          <div class="row"><dt>Fabric</dt><dd>Heavyweight fleece, about 80% cotton, brushed inside</dd></div>
+          <div class="row"><dt>Cuffs</dt><dd>Plush stress ball in each, removable, matches the hoodie. Thumbholes</dd></div>
+          <div class="row"><dt>Pocket</dt><dd>Raised dotted panel on the inside</dd></div>
           <div class="row"><dt>Fit</dt><dd>Oversized, adult sizes XS to 4XL</dd></div>
           <div class="row"><dt>Price</dt><dd>Target US$79–89</dd></div>
           <div class="row"><dt>Status</dt><dd>Not for sale. Samples not yet made.</dd></div>
         </dl>
-        <div class="spec-foot">Fabric and fit are final only after samples.</div>
+        <div class="spec-foot">Fabric, fit and details are final only after samples.</div>
       </div>
     </div>
   </div>
